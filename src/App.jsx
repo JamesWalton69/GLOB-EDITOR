@@ -955,6 +955,9 @@ export default function App() {
                   onChange={e => stdinPending ? setStdinValue(e.target.value) : setTerminalInput(e.target.value)}
                   onKeyDown={handleTerminalKeyDown}
                   placeholder="Type input and press Enter…"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  enterKeyHint="go"
                 />
               </div>
           </div>

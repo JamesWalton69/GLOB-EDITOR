@@ -1,0 +1,60 @@
+/* Platform layer: remove the tells that make a web app feel embedded on a phone. */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+/* iOS zooms inputs under 16px and stays zoomed. Fix the cause, never disable zoom. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: 16px; }
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* App shell tracks the visible viewport, not the largest one with chrome collapsed. */
+body, .app-container, .loading-screen { height: 100vh; height: 100dvh; }
+.glp-hero { min-height: 100svh; }
+
+/* Inner scrollers keep their own bounce without dragging the page behind them. */
+.panel, .terminal, .cmd-list, .search-panel, .settings-panel, .preview-dialog iframe {
+  overscroll-behavior: contain;
+}
+
+/* Edge-to-edge chrome, padded back away from the notch and home indicator. */
+header { padding-top: env(safe-area-inset-top, 0px); }
+.status-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.toast-container { bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
+.ui-switcher { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.data-toggle { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.lp-modal { margin-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Touch has no real hover; browsers fake one and leave it stuck after a tap.
+   Reset every hover-only change under a coarse pointer and keep :active feedback. */
+@media (hover: none), (pointer: coarse) {
+  .btn-icon:hover { color: var(--text-muted); background: transparent; }
+  .btn-primary:hover:not(:disabled) { transform: none; background: var(--accent-primary); box-shadow: none; }
+  .btn-secondary:hover:not(:disabled) { background: transparent; }
+  .explorer-item:hover { background: transparent; color: var(--text-muted); }
+  select:hover, .settings-select:hover { background: var(--bg-glass); border-color: var(--border-hairline); }
+  .tab:hover:not(.active) { background: transparent; color: var(--text-muted); }
+  .tab .tab-close { opacity: 1; }
+  .tab-close:hover, .tab-pane-btn:hover, .search-result:hover,
+  .status-bar-item.clickable:hover, .context-menu-item:hover,
+  .item-action-btn:hover, .item-action-btn.danger:hover { background: transparent; color: inherit; }
+  .glp-navlinks a:hover, .glp-footer-links a:hover,
+  .glp-btn-quiet:hover, .lp-modal-close:hover, .lp-modal-link:hover:not(:disabled) { color: inherit; }
+  .glp-nav-signin:hover { background: transparent; border-color: var(--color-rule-2); }
+  .glp-btn-primary:hover { background: var(--color-accent); border-color: var(--color-accent); }
+  .glp-table tbody tr:hover { background: transparent; }
+  .glp-hero-stage:hover .glp-shot { transform: rotateY(-3deg) rotateX(2deg); }
+  .status-bar-item:hover { color: var(--text-muted); }
+  .explorer-item:hover .item-actions { opacity: 0; }
+  .explorer-item:active .item-actions { opacity: 1; }
+}

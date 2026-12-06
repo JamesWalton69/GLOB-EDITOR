@@ -123,6 +123,9 @@ export default function EmailSignIn({ onSendCode, onVerify, onGoogle, onClose })
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
+                autoCapitalize="none"
+                autoCorrect="off"
+                enterKeyHint="done"
                 placeholder="000000"
                 maxLength={6}
                 value={code}

@@ -11,6 +11,7 @@ import './themes/brutalist.css';
 import './themes/ocean.css';
 import './themes/rose.css';
 import './themes/swiss.css';
+import './mobile.css';
 import { AuthProvider } from './context/AuthContext';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
